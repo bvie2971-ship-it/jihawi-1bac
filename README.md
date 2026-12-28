@@ -8,6 +8,10 @@ Created by Agrram
 
 افتح `index.html` في المتصفح. لا يحتاج إلى تثبيت.
 
+## التثبيت على الهاتف أو الحاسوب
+
+افتح https://bvie2971-ship-it.github.io/jihawi-1bac/ واضغط «تثبيت التطبيق». الدروس والأسئلة تعمل دون إنترنت، وكذلك كل ملف PDF سبق فتحه من التطبيق.
+
 ## التعديل
 
 - الدروس والأسئلة: `src/isl.txt` و`src/hg.txt` و`src/ar.txt` و`src/fr.txt` و`src/ma.txt`

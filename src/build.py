@@ -19,7 +19,7 @@ import glob,os
 assert sum(e[3]+e[4] for v in X.values() for e in v)==len(glob.glob('../pdf/*.pdf'))
 h=open('tpl.html',encoding='utf8').read()
 for k,v in(('L',L),('X',X)): h=h.replace('/*%s*/'%k,json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),1)
-i=h.index('<div id="app"')
-page='<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<style>body{margin:0}</style>\n'+h[:i]+'</head>\n<body>\n'+h[i:]+'\n</body>\n</html>\n'
+w=h.replace('/*WEB*/false','true');i=w.index('<div id="app"')
+page='<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/192.png">\n<link rel="apple-touch-icon" href="icons/180.png">\n<meta name="theme-color" content="#075e6d">\n<style>body{margin:0}[hidden]{display:none!important}</style>\n'+w[:i]+'</head>\n<body>\n'+w[i:]+'\n</body>\n</html>\n'
 open('/home/claude/app/jihawi.html','w',encoding='utf8').write(h) if os.path.isdir('/home/claude/app') else None
 open('../index.html','w',encoding='utf8').write(page)

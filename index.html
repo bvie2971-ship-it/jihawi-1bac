@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="theme-color" content="#075e6d">
+<style>body{margin:0}[hidden]{display:none!important}</style>
 <title>أولى باك جهوي في الجيب</title>
-<meta name="claude:search" content="تطبيق مراجعة بالعربية للامتحان الجهوي للأولى باك بالمغرب، شعبتا العلوم والآداب. يختار التلميذ شعبته ثم المادة، يقرأ ملخصات الدروس، يجيب عن أسئلة الفهم، ويفتح موضوع كل امتحان من السنوات الماضية أو تصحيحه في ملف مستقل حسب السنة والجهة. أسماء أخرى: الامتحان الجهوي، جهويات، examen régional 1 bac.">
+<meta name="claude:search" content="تطبيق مراجعة بالعربية للامتحان الجهوي للأولى باك بالمغرب، شعبتا العلوم والآداب. يختار التلميذ شعبته ثم المادة، يقرأ ملخصات الدروس، يجيب عن أسئلة الفهم، ويفتح أو يحمل موضوع كل امتحان من السنوات الماضية أو تصحيحه في ملف مستقل حسب السنة والجهة. أسماء أخرى: الامتحان الجهوي، جهويات، examen régional 1 bac.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -26,6 +30,8 @@ a{color:inherit}button,select{font:inherit;color:inherit}:focus-visible{outline:
 .door b{font:700 clamp(21px,3.6vw,34px)/1.3 Alexandria,Tahoma,sans-serif}.door span{font-size:15px;line-height:1.55}
 .door:hover b{text-decoration:underline;text-underline-offset:6px}
 .facts{border-top:1px solid var(--line);padding-block:22px 40px;display:grid;gap:8px;color:var(--soft);font-size:15px}
+.pr{display:inline-flex}.pr .btn{border-start-end-radius:0;border-end-end-radius:0}.dl{min-width:46px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--t);border-inline-start:0;border-start-end-radius:8px;border-end-end-radius:8px;color:var(--t)}.dl:hover{background:var(--zone)}
+.inst{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#ffc83d;color:#14211f;border-radius:14px;padding:18px 20px;margin-bottom:28px}.inst>div{flex:1 1 260px}.inst .btn{background:#14211f;border-color:#14211f;color:#fff}
 .by{max-width:none;text-align:center;font-size:16px;margin-top:14px}.by b{color:var(--ink)}
 .top{background:var(--c);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:20px}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:10px}.top nav a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
@@ -73,7 +79,16 @@ let sc=snap.sc||load('jihawi-sc',{}),fl=snap.fl||load('jihawi-fl',{y:'',r:'',c:f
 window.claude?.hot?.snapshot?.(()=>({sc,fl}));
 const done=(j,i)=>sc[j+i]!=null;
 const cnt=j=>L[j].filter((_,i)=>done(j,i)).length;
-const PB=/(^|\.)github\.io$/.test(location.hostname)||location.protocol=='file:'?'pdf/':'https://github.com/bvie2971-ship-it/jihawi-1bac/blob/main/pdf/';
+const SITE='https://bvie2971-ship-it.github.io/jihawi-1bac/',WEB=true;
+const PB=WEB?'pdf/':'https://github.com/bvie2971-ship-it/jihawi-1bac/blob/main/pdf/';
+const dl=(u,t)=>`<a class="dl" href="${WEB?u:u.replace('/blob/','/raw/')}"${WEB?` download="${u.split('/').pop()}"`:' target="_blank" rel="noopener"'} aria-label="تحميل ${t}" title="تحميل ${t}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></a>`;
+let ask=null;const app1=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const inst=()=>{const b=document.getElementById('inst');if(!b)return;b.hidden=app1;if(app1)return;
+b.innerHTML=`<div><h2>حمل التطبيق</h2><p id="how" aria-live="polite">يفتح من أيقونته في الهاتف أو الحاسوب، والدروس والأسئلة تخدم دون إنترنت.</p></div>${WEB?'<button class="btn" id="ib" type="button">تثبيت التطبيق</button>':`<a class="btn" target="_blank" rel="noopener" href="${SITE}">افتح صفحة التثبيت</a>`}`;
+if(WEB)document.getElementById('ib').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const c=await a.userChoice.catch(()=>0);if(c&&c.outcome=='accepted')b.hidden=true;return}
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);
+document.getElementById('how').textContent=ios?'في Safari: اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».':'افتح قائمة المتصفح (⋮)، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إن لم تجده، افتح الرابط في Chrome.'}};
+if(WEB){addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>{const b=document.getElementById('inst');if(b)b.hidden=true});if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const FN={T:'tanger',O:'oriental',F:'fes',R:'rabat',B:'benimellal',C:'casablanca',M:'marrakech',D:'draa',S:'souss',G:'guelmim',L:'laayoune',K:'dakhla'};
 const exams=j=>X[j].map(([y,r,a,u,v,k])=>{const b=PB+j+'-'+y+'-'+FN[r]+(a?'-rattrapage':'')+(k?'-'+k:'');return{y,r,a,k,c:v,u:u&&b+'-sujet.pdf',v:v&&b+'-corrige.pdf'}}).sort((a,b)=>b.y-a.y||Object.keys(RG).indexOf(a.r)-Object.keys(RG).indexOf(b.r)||a.a-b.a||a.k-b.k);
 const top=(nav,h,p,j)=>`<header class="top"><div class="in"><nav aria-label="مسار التنقل"><a href="#home">الرئيسية</a>${nav}</nav><h1${j=='fr'?' dir="auto"':''}>${esc(h)}</h1>${p?`<p>${p}</p>`:''}</div></header>`;
@@ -82,7 +97,8 @@ const artL=`<svg viewBox="0 0 400 290" preserveAspectRatio="xMidYMin slice" aria
 function home(){app.className='';const n=Object.keys(X).reduce((a,j)=>a+exams(j).length,0);
 app.innerHTML=`<div class="in"><div class="intro"><h1>أولى باك جهوي في الجيب</h1><p>دروس ملخصة، وأسئلة تختبر فهمك، و${n} امتحانا جهويا من 2016 إلى 2025. اختر شعبتك.</p></div>
 <div class="doors"><a class="door" href="#sci">${artS}<b>أولى باك علوم</b><span>الفرنسية، العربية، التربية الإسلامية، التاريخ والجغرافيا</span></a><a class="door let" href="#let">${artL}<b>أولى باك آداب</b><span>الفرنسية، التربية الإسلامية، الرياضيات</span></a></div>
-<div class="facts"><p>الدورة العادية المقبلة: 28 و29 ماي 2027، والاستدراكية: 28 و29 يونيو 2027، حسب مقرر السنة الدراسية كما نقله موقع المستجد التربوي. تابع إعلانات الوزارة لأي تغيير.</p><p class="by" dir="ltr">Created by <b>Agrram</b></p></div></div>`}
+<section class="inst" id="inst"></section>
+<div class="facts"><p>الدورة العادية المقبلة: 28 و29 ماي 2027، والاستدراكية: 28 و29 يونيو 2027، حسب مقرر السنة الدراسية كما نقله موقع المستجد التربوي. تابع إعلانات الوزارة لأي تغيير.</p><p class="by" dir="ltr">Created by <b>Agrram</b></p></div></div>`;inst()}
 function stream(s){app.className=s;const S=ST[s];
 app.innerHTML=top('',S.n,'اختر المادة، ثم الدروس أو الامتحانات.')+`<main class="in"><div class="subs">${S.s.map(([j,k])=>{const c=cnt(j),t=L[j].length;return`<section class="sub"><h2>${SJ[j].n}</h2><p>المعامل ${k}، مدة الامتحان ${SJ[j].d}</p><div class="bar" role="img" aria-label="أنجزت ${c} من ${t}"><i style="width:${c/t*100}%"></i></div><p>أنجزت أسئلة ${c} من ${t} درسا</p><div class="row"><a class="btn" href="#${s}-${j}">الدروس</a><a class="btn o" href="#${s}-${j}-ex">${exams(j).length} امتحانا</a></div></section>`}).join('')}</div></main>`}
 const tabs=(s,j,e)=>`<div class="tabs"><a href="#${s}-${j}"${e?'':' aria-current="page"'}>الدروس والملخصات</a><a href="#${s}-${j}-ex"${e?' aria-current="page"':''}>الامتحانات السابقة</a></div>`;
@@ -99,7 +115,7 @@ function examPage(s,j){app.className=s;const A=exams(j);
 app.innerHTML=top(back(s),SJ[j].n,'')+`<main class="in">${tabs(s,j,1)}<div class="list"><div class="fil"><label for="fy">السنة<select id="fy"><option value="">كل السنوات</option>${YR.map(y=>`<option>${y}</option>`).join('')}</select></label><label for="fr">الجهة<select id="fr"><option value="">كل الجهات</option>${Object.keys(RG).map(r=>`<option value="${r}">${RG[r]}</option>`).join('')}</select></label><label class="ck" for="fc"><input type="checkbox" id="fc">مع التصحيح فقط</label></div><div id="out" aria-live="polite"></div></div></main>`;
 const y=document.getElementById('fy'),r=document.getElementById('fr'),c=document.getElementById('fc');y.value=fl.y;r.value=fl.r;c.checked=fl.c;
 const draw=()=>{fl={y:y.value,r:r.value,c:c.checked};save('jihawi-fl',fl);const V=A.filter(e=>(!fl.y||e.y==fl.y)&&(!fl.r||e.r==fl.r)&&(!fl.c||e.c));let g=0;
-document.getElementById('out').innerHTML=(fl.y==''||fl.y=='2026'?`<p class="note">دورة 2026: لم نجد مواضيعها منشورة إلى غاية 27 دجنبر 2026.</p>`:'')+(V.length?`<p style="margin-top:12px;color:var(--soft)">${V.length} امتحانا</p>`:fl.y=='2026'?'':`<p style="margin:16px 0">لا يوجد امتحان بهذه الاختيارات. جرب جهة أو سنة أخرى.</p>`)+V.map(e=>{const h=e.y!=g?`<h2>${e.y}</h2>`:'';g=e.y;const nm=RG[e.r];return h+`<div class="ex"><div>${nm}${e.k?`، نموذج ${e.k}`:''}<small>${e.a?'الدورة الاستدراكية':'الدورة العادية'}، ${e.u&&e.v?'الموضوع والتصحيح':e.u?'الموضوع فقط، لم نجد تصحيحه':'التصحيح فقط، لم نجد موضوعه'}</small></div><div class="row">${e.u?`<a class="btn" target="_blank" rel="noopener" href="${e.u}" aria-label="موضوع ${nm} ${e.y}">الموضوع</a>`:''}${e.v?`<a class="btn o" target="_blank" rel="noopener" href="${e.v}" aria-label="تصحيح ${nm} ${e.y}">التصحيح</a>`:''}</div></div>`}).join('')+`<p class="note" style="margin-top:22px">كل موضوع وكل تصحيح في ملف PDF مستقل. جمعت الأوراق من موقعي بابوبي والمستجد التربوي ثم فصلت آليا مع مراجعة. تأكد من اسم الأكاديمية والسنة أعلى الورقة.</p>`};
+document.getElementById('out').innerHTML=(fl.y==''||fl.y=='2026'?`<p class="note">دورة 2026: لم نجد مواضيعها منشورة إلى غاية 27 دجنبر 2026.</p>`:'')+(V.length?`<p style="margin-top:12px;color:var(--soft)">${V.length} امتحانا</p>`:fl.y=='2026'?'':`<p style="margin:16px 0">لا يوجد امتحان بهذه الاختيارات. جرب جهة أو سنة أخرى.</p>`)+V.map(e=>{const h=e.y!=g?`<h2>${e.y}</h2>`:'';g=e.y;const nm=RG[e.r];return h+`<div class="ex"><div>${nm}${e.k?`، نموذج ${e.k}`:''}<small>${e.a?'الدورة الاستدراكية':'الدورة العادية'}، ${e.u&&e.v?'الموضوع والتصحيح':e.u?'الموضوع فقط، لم نجد تصحيحه':'التصحيح فقط، لم نجد موضوعه'}</small></div><div class="row">${e.u?`<span class="pr"><a class="btn" target="_blank" rel="noopener" href="${e.u}" aria-label="موضوع ${nm} ${e.y}">الموضوع</a>${dl(e.u,'الموضوع '+nm+' '+e.y)}</span>`:''}${e.v?`<span class="pr"><a class="btn o" target="_blank" rel="noopener" href="${e.v}" aria-label="تصحيح ${nm} ${e.y}">التصحيح</a>${dl(e.v,'التصحيح '+nm+' '+e.y)}</span>`:''}</div></div>`}).join('')+`<p class="note" style="margin-top:22px">اضغط الاسم لفتح الملف، أو السهم لتحميله. جمعت الأوراق من موقعي بابوبي والمستجد التربوي ثم فصلت آليا مع مراجعة. تأكد من اسم الأكاديمية والسنة أعلى الورقة.</p>`};
 y.onchange=r.onchange=c.onchange=draw;draw()}
 function go(){const [s,j,k]=location.hash.slice(1).split('-');if(!ST[s])home();else if(!ST[s].s.some(x=>x[0]==j))stream(s);else if(k=='ex')examPage(s,j);else if(+k)lesson(s,j,k-1);else subject(s,j);scrollTo(0,0)}
 addEventListener('hashchange',go);go();
